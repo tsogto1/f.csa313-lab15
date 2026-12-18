@@ -1,5 +1,6 @@
 package mn.edu.must.sqat;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -67,8 +68,16 @@ class CalculatorTest {
     @Test
     @DisplayName("multiply: int төрлийн захын утгуудыг нэгээр үржүүлэх")
     void multiplyIntLimitsByOne() {
-        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1));
-        assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1));
+        assertAll(
+                () -> assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, 1)),
+                () -> assertEquals(Integer.MAX_VALUE, calc.multiply(Integer.MAX_VALUE, 1))
+        );
+    }
+
+    @Test
+    @DisplayName("multiply: int төрлийн дээд хязгаарыг хоёроор үржүүлэхэд -2 гарна")
+    void multiplyOverflowWraps() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
     }
 
     @Test
@@ -113,5 +122,11 @@ class CalculatorTest {
     void divideByZeroThrowsException() {
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> calc.divide(7, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: int төрлийн доод хязгаарыг хасах нэгээр хуваахад утга хэвээр үлдэнэ")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 }
