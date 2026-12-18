@@ -2,9 +2,6 @@ package mn.edu.must.sqat;
 
 /**
  * Лаб 15 — Энгийн тооны машин.
- *
- * <p>Эхлэлийн код: add, subtract бэлэн байгаа.
- * PR #1-ээр multiply, divide-ыг тесттэй нь хамт нэмнэ.</p>
  */
 public final class Calculator {
 
@@ -18,8 +15,26 @@ public final class Calculator {
         return a - b;
     }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
+    /**
+     * Хоёр тооны үржвэрийг буцаана.
+     * Үржвэр нь {@code int} төрлийн хязгаараас хэтэрвэл доод 32 битийг хадгална.
+     * Жишээлбэл, {@code Integer.MAX_VALUE * 2} нь {@code -2} болно.
+     */
+    public int multiply(int a, int b) {
+        return a * b;
+    }
 
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /**
+     * Бүхэл тоон хуваалтын үр дүнг тэг рүү тасална.
+     * {@code Integer.MIN_VALUE / -1} үед 2147483648 нь {@code int} төрөлд багтахгүй тул
+     * {@code Integer.MIN_VALUE} буцаана.
+     *
+     * @throws IllegalArgumentException хуваагч тэг бол
+     */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        return a / b;
+    }
 }
